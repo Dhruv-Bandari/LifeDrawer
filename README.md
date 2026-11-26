@@ -1,97 +1,373 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# LifeDrawer – A Family Document Vault
 
-# Getting Started
+**LifeDrawer** is a family document management application developed using React Native and TypeScript. It provides a centralised platform for families to organise important documents, track expiry dates, prepare situation-based document checklists and access essential information during emergencies.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+Unlike traditional document storage applications, LifeDrawer focuses on making family documents easier to organise, monitor and manage through smart checklists, expiry reminders and emergency information.
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 📱 Application Screenshots
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="./screenshots/login.png" width="150" alt="Login"/>
+      <br/><b>Login</b>
+    </td>
+    <td align="center" width="33%">
+      <img src="./screenshots/home.png" width="150" alt="Home Dashboard"/>
+      <br/><b>Home Dashboard</b>
+    </td>
+    <td align="center" width="33%">
+      <img src="./screenshots/add-document.png" width="150" alt="Document Management"/>
+      <br/><b>Document Management</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="./screenshots/add-family-member.png" width="150" alt="Family Management"/>
+      <br/><b>Family Management</b>
+    </td>
+    <td align="center">
+      <img src="./screenshots/packs-overview.png" width="150" alt="Document Packs"/>
+      <br/><b>Document Packs</b>
+    </td>
+    <td align="center">
+      <img src="./screenshots/hospital-pack.png" width="150" alt="Hospital Admission Pack"/>
+      <br/><b>Hospital Admission Pack</b>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="./screenshots/new-pack.png" width="150" alt="Create New Pack"/>
+      <br/><b>Create New Pack</b>
+    </td>
+    <td align="center">
+      <img src="./screenshots/medicine-info.png" width="150" alt="Medicine Information"/>
+      <br/><b>Medicine Information</b>
+    </td>
+    <td align="center">
+      <img src="./screenshots/profile-emergency.png" width="150" alt="Profile and Emergency Card"/>
+      <br/><b>Profile and Emergency Card</b>
+    </td>
+  </tr>
+</table>
 
-```sh
-# Using npm
+---
+
+## ✨ Features
+
+### 1. Family Document Management
+- Add and manage multiple family members.
+- Organise documents according to family members and document types.
+- Store document details, notes and expiry dates.
+- Attach PDF and image files for local access.
+- Search and filter documents by category and title.
+- View individual document details and expiry status.
+
+### 2. Smart Document Packs
+- Provides predefined checklists for situations such as hospital admissions, passport applications and bank account KYC.
+- Automatically matches existing documents with checklist requirements.
+- Identifies missing, available, expiring and expired documents.
+- Allows users to manually select documents for individual checklist slots.
+- Displays checklist completion progress.
+- Allows users to share document checklist summaries.
+
+### 3. Expiry Reminders
+- Organises documents according to their expiry dates.
+- Categorises documents into expired, soon, upcoming and later.
+- Highlights documents that require attention.
+- Provides an overview of documents needing renewal.
+
+### 4. Emergency Card
+- Provides a dedicated section for essential emergency information.
+- Allows users to maintain important emergency details.
+- Offers quick access to emergency contact information.
+
+### 5. Medicine Information
+- Allows users to search for medicines using generic and brand names.
+- Converts selected Indian generic medicine names into their US equivalents.
+- Retrieves medicine information through the openFDA API.
+
+### 6. Family Dashboard
+- Displays family members and their stored documents.
+- Provides document search and category filters.
+- Shows an overview of documents requiring attention.
+- Provides navigation to Packs, Reminders and Profile sections.
+
+---
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| React Native | Cross-platform mobile application development |
+| TypeScript | Type safety and structured code |
+| Firebase Authentication | User registration and login |
+| Cloud Firestore | Cloud-based data storage |
+| React Context API | Shared application state management |
+| React Navigation | Navigation between application screens |
+| React Native Paper | UI components and theming |
+| React Native SVG | Custom icons and graphics |
+| Jest | Unit testing |
+| openFDA API | Medicine information retrieval |
+
+---
+
+## 🏗️ Application Architecture
+
+LifeDrawer follows a four-layer architecture based on the principle of **Separation of Concerns**.
+
+```text
+       Screens and Components
+        (Presentation Layer)
+                 |
+                 v
+          VaultContext
+             (Store)
+                 |
+                 v
+           firebase.ts
+            (Services)
+                 |
+                 v
+         Logic and Config
+          (Utility Layer)
+```
+
+### 1. Presentation Layer
+Contains application screens and reusable UI components responsible for displaying information and handling user interactions.
+
+**Location:** `src/screens/`, `src/components/`
+
+### 2. Store Layer
+Uses React Context API to provide shared application data to different screens through a centralised store.
+
+**Location:** `src/store/VaultContext.tsx`
+
+### 3. Service Layer
+Handles Firebase authentication, Firestore listeners and database operations.
+
+**Location:** `src/firebase.ts`
+
+### 4. Logic and Configuration Layer
+Contains reusable business logic, validation functions, date calculations, document matching and application configuration.
+
+**Location:** `src/utils/`, `src/config/`
+
+The logic layer is independent of React and Firebase, allowing its functions to be tested separately.
+
+---
+
+## 📂 Project Structure
+
+```text
+LifeDrawer/
+│
+├── __tests__/                  # Unit tests
+│
+├── android/                    # Native Android project
+├── ios/                        # Native iOS project
+│
+├── src/
+│   ├── components/             # Reusable UI components
+│   ├── config/                 # Document types and pack templates
+│   ├── navigation/             # Navigation configuration
+│   ├── screens/                # Application screens
+│   ├── store/                  # Shared application state
+│   ├── ui/                     # UI utilities
+│   ├── utils/                  # Business logic and helpers
+│   │
+│   ├── colors.ts               # Colour palette
+│   ├── firebase.ts             # Firebase integration
+│   ├── sampleData.ts           # Demonstration data
+│   ├── theme.ts                # Application theme
+│   └── types.ts                # TypeScript definitions
+│
+├── screenshots/                # Application screenshots
+│
+├── App.tsx                     # Root application component
+├── app.json                    # Application configuration
+├── index.js                    # Application entry point
+├── babel.config.js              # Babel configuration
+├── jest.config.js               # Jest configuration
+├── metro.config.js              # Metro configuration
+├── tsconfig.json                # TypeScript configuration
+│
+├── .gitignore                   # Git ignore rules
+├── .eslintrc.js                 # ESLint configuration
+├── .prettierrc.js               # Prettier configuration
+├── .watchmanconfig              # Watchman configuration
+│
+├── Gemfile                      # Ruby dependencies
+├── package.json                 # Project dependencies
+├── package-lock.json            # Dependency lockfile
+└── README.md                    # Project documentation
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Make sure the following tools are installed:
+
+- Node.js (LTS recommended)
+- npm
+- Git
+- Android Studio (for Android development)
+- Xcode (for iOS development on macOS)
+- A Firebase account
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/LifeDrawer.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd LifeDrawer
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure Firebase
+
+LifeDrawer uses Firebase Authentication and Cloud Firestore.
+
+1. Create a project in the [Firebase Console](https://console.firebase.google.com/).
+2. Enable Firebase Authentication.
+3. Configure the authentication methods required by the application.
+4. Create a Cloud Firestore database.
+5. Configure Firebase according to the implementation in `src/firebase.ts`.
+6. Provide your own platform-specific Firebase configuration files if required:
+   - Android: `google-services.json`
+   - iOS: `GoogleService-Info.plist`
+7. Apply the required Firestore security rules.
+
+**Important:** Firebase configuration files excluded from the repository must be obtained from your own Firebase project. Never commit service account credentials, private keys or other sensitive information.
+
+### 5. Run the Application
+
+Start the Metro development server:
+
+```bash
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
+Run on Android:
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
+Run on iOS:
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+The iOS build requires macOS and Xcode. The commands depend on the scripts configured in `package.json`.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+---
 
-## Step 3: Modify your app
+## 🧪 Testing
 
-Now that you have successfully run the app, let's make changes!
+LifeDrawer includes **68 unit tests** covering its core business logic.
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+The tests cover:
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+- Date calculations and expiry handling.
+- Document validation.
+- Pack evaluation and document matching.
+- Reminder grouping and urgency calculations.
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+The business logic is tested independently of React and Firebase, making the tests fast and reliable.
 
-## Congratulations! :tada:
+Run the test suite using:
 
-You've successfully run and modified your React Native App. :partying_face:
+```bash
+npm test
+```
 
-### Now what?
+---
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+## 🔐 Security and Privacy
 
-# Troubleshooting
+LifeDrawer uses Firebase Authentication and user-specific Firestore data paths.
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+- Each user's data is stored under `users/{uid}/`.
+- Firestore security rules restrict access to the authenticated user's own data.
+- Identity document numbers are limited to storing their last four digits.
+- Attached document files are stored locally on the device rather than uploaded to Firestore.
+- Database access is controlled through Firebase security rules.
 
-# Learn More
+**Note:** Firestore stores application data and metadata, while attached document files remain on the device. Uninstalling the application or losing device storage may make locally stored files unavailable.
 
-To learn more about React Native, take a look at the following resources:
+---
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## 📌 Current Limitations
+
+- Attached document files are stored locally on the device.
+- Search currently focuses on document titles and notes.
+- Push notifications are not implemented yet.
+- Pack checklists represent typical requirements and should be verified with the relevant organisation.
+- Medicine information depends on the availability and coverage of the external openFDA API.
+
+---
+
+## 🔮 Future Enhancements
+
+Potential improvements include:
+
+- Secure cloud document backup and synchronisation.
+- Push notifications for upcoming document expirations.
+- Improved document search and filtering.
+- OCR-based document scanning and information extraction.
+- More customisable document packs.
+- Additional emergency contact and information features.
+- Enhanced offline access and document management.
+
+---
+
+## 🆚 How is LifeDrawer Different?
+
+Traditional document storage applications primarily focus on storing and retrieving files.
+
+LifeDrawer introduces a family-oriented document management system through:
+
+- **Person-based organisation:** Documents are organised according to individual family members.
+- **Situation-based checklists:** Document Packs help users prepare for important situations.
+- **Expiry tracking:** Reminders highlight documents that need attention.
+- **Emergency accessibility:** An Emergency Card provides a dedicated place for essential information.
+
+The goal is not just to store important documents, but to make them easier to manage and access when they matter.
+
+---
+
+## 🤝 Contribution
+
+Contributions, suggestions and improvements are welcome.
+
+1. Fork the repository.
+2. Create a new feature branch.
+3. Make your changes.
+4. Test your changes.
+5. Submit a pull request.
+
+---
+
+## 📄 License
+
+No open-source license has currently been specified for this project.
+
+---
+
+**LifeDrawer – Keep your family's important documents organised, accessible and ready when they matter.**

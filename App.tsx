@@ -1,45 +1,26 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React from 'react';
+import { StatusBar } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { PaperProvider } from 'react-native-paper';
+import RootNavigator from './src/navigation/RootNavigator';
+import Icon from './src/components/Icon';
+import { theme } from './src/theme';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+// Paper draws its icons (back arrow, button icons, chip checkmarks) through this function,
+// so they match our own line icons and no icon font is needed.
+function PaperIcon({ name, color, size }: { name: string; color?: string; size: number }) {
+  return <Icon name={name} color={color} size={size} />;
+}
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+const paperSettings = { icon: PaperIcon };
 
+export default function App() {
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <PaperProvider theme={theme} settings={paperSettings}>
+        <StatusBar barStyle="dark-content" />
+        <RootNavigator />
+      </PaperProvider>
     </SafeAreaProvider>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;

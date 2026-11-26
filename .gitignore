@@ -73,3 +73,35 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Firebase config
+google-services.json
+
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Expo
+.expo/
+.expo-shared/
+
+# Ruby Bundler local configuration
+.bundle/
+
+# VS Code personal workspace settings
+# Remove this rule if you want to commit shared settings
+# .vscode/
+
+# Firebase iOS configuration
+GoogleService-Info.plist
+
+# Firebase service account credentials
+serviceAccountKey.json
+service-account.json
+*serviceAccount*.json
+
+# Additional generated files
+*.log
+*.tmp
